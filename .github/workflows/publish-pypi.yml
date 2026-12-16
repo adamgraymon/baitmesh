@@ -1,0 +1,37 @@
+name: Publish baitmesh to PyPI (OIDC Trusted Publishing)
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-publish-pypi:
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/baitmesh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python SDK unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Build sdist and wheel
+        run: |
+          pip install --no-cache-dir build
+          python -m build
+
+      - name: Publish baitmesh to PyPI via OIDC Trusted Publisher
+        uses: pypa/gh-action-pypi-publish@release/v1
