@@ -2,6 +2,8 @@
 
 **Zero-dependency, open-source (MIT) thin CLI & Python client for active cyber deception against InfoStealers, rogue MCP tools, and autonomous offensive AI agents.**
 
+> **500,000 M2M Actions Milestone Bonus:** Star this repository (⭐) and register your project/agent in the [ProofMarket VERITAS Notary](https://proofmarket-z9dq.onrender.com/) (`POST /api/notary/register-500k`) to unlock a **72-hour full trial pass** for **QuantGap** + **QuantWhile** (Crypto BTC & ETH 7-day swing context + 3× 50% OFF renewals).
+
 - **Zero runtime dependencies** (Python 3.10+ stdlib only — audit every line in ~150 lines of code).
 - **Zero local spying:** Never reads your existing `.env`, SSH keys, browser cookies, or system certificates. Runs ephemerally with `uvx baitmesh` (no permanent installation required).
 - **Plant for Free (`$0.00`), Pay Only When Caught:**
